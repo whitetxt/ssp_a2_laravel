@@ -17,4 +17,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/pizza', [App\Http\Controllers\PizzaController::class, 'index'])->name('pizza.index');
+
 require __DIR__.'/auth.php';

@@ -17,5 +17,25 @@ export default {
         },
     },
 
-    plugins: [forms],
+    daisyui: {
+        themes: [
+            {
+                pizza: {
+                    "base-100": "#101828",
+                    "base-200": "#1c2737",
+                    "base-300": "#354052",
+                    "primary": "#99e600",
+                    "secondary": "#7c85ff",
+                    "accent": "#ff8904",
+                    "neutral": "#485363",
+                    "info": "#00b6d9",
+                    "success": "#00ba7b",
+                    "warning": "#edaf00",
+                    "error": "#fe1c55",
+                }
+            }
+        ]
+    },
+
+    plugins: [forms, require('daisyui'),],
 };
