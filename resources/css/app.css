@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../views";
 @plugin "daisyui" {
     themes: pizza;
 }
