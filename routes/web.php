@@ -19,4 +19,7 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/pizza', [App\Http\Controllers\PizzaController::class, 'index'])->name('pizza.index');
 
+Route::get('/users', [App\Http\Controllers\UsersController::class, 'index'])->name('users.index');
+Route::get('/users/create', [App\Http\Controllers\UsersController::class, 'create'])->name('users.create');
+
 require __DIR__.'/auth.php';
