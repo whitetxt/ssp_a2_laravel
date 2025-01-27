@@ -21,6 +21,42 @@
 
         <fieldset class="fieldset dark:bg-gray-800 w-xs bg-base-100 border border-base-300 p-4 rounded-box flex-grow">
             <legend class="fieldset-legend text-xl">Users</legend>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Created At</th>
+                        <th>Password Needs Reset</th>
+                        <th>Is Admin</th>
+                    </tr>
+                </thead>
+                @foreach ($users as $user)
+                <tr>
+                    <td>
+                        <input type="checkbox" class="checkbox" />
+                    </td>
+                    <td><?=$user->name?></td>
+                    <td><?=$user->email?></td>
+                    <td><?=$user->created_at?></td>
+                    <td>
+                        @if ($user->password_needs_reset == 1)
+                        <input type="checkbox" class="checkbox" disabled checked />
+                        @else
+                        <input type="checkbox" class="checkbox" disabled />
+                        @endif
+                    </td>
+                    <td>
+                        @if ($user->is_admin == 1)
+                        <input type="checkbox" class="checkbox" disabled checked />
+                        @else
+                        <input type="checkbox" class="checkbox" disabled />
+                        @endif
+                    </td>
+                </tr>
+                @endforeach
+            </table>
         </fieldset>
     </div>
 
