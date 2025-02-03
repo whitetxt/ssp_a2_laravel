@@ -10,12 +10,7 @@
         <fieldset class="fieldset dark:bg-base-300 w-xs bg-base-100 border border-base-300 p-4 rounded-box flex-grow">
             <legend class="fieldset-legend text-xl">Add a pizza</legend>
 
-            <label class="form-control w-full">
-                <div class="label">
-                    <span class="label-text">Pizza Name</span>
-                </div>
-                <input type="text" placeholder="Pizza Name" class="input input-bordered w-full" />
-            </label>
+            <x-input-label label="Pizza Name" type="text" placeholder="Pizza Name"></x-input-label>
 
             <label class="form-control">
                 <div class="label">
