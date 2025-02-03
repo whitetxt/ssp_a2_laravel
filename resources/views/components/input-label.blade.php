@@ -1,5 +1,6 @@
-@props(['value'])
+@props(['value', 'label'])
 
-<label {{ $attributes->merge(['class' => 'block font-medium text-sm text-gray-700 dark:text-gray-300']) }}>
-    {{ $value ?? $slot }}
-</label>
+<fieldset class="fieldset w-full">
+    <legend class="fieldset-legend">{{ $label }}</legend>
+    <input {{ $attributes->merge(['class' => 'input w-full'])}} />
+</fieldset>
