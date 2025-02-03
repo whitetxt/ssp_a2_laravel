@@ -24,7 +24,7 @@
                 <textarea class="textarea textarea-bordered min-h-24" placeholder="Pizza Description"></textarea>
             </label>
 
-            <label class="form-control">
+            <label class="form-control flex flex-row gap-4">
                 <div class="label">
                     <span class="label-text">Prices (£)</span>
                 </div>
@@ -44,18 +44,13 @@
                 </div>
             </label>
 
-            <label class="form-control w-full max-w-xs">
-                <div class="label">
-                    <span class="label-text">Category</span>
-                </div>
-                <select class="select select-bordered">
-                    <option disabled selected>Pick one</option>
-                    <option value="meat">Meat</option>
-                    <option value="vegetarian">Vegetarian</option>
-                    <option value="vegan">Vegan</option>
-                    <option value="gf">Gluten Free</option>
-                </select>
-            </label>
+            <x-input-select-label label="Category">
+                <option disabled selected>Pick one</option>
+                <option value="meat">Meat</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="gf">Gluten Free</option>
+            </x-input-select-label>
 
             <label class="form-control w-full max-w-xs">
                 <div class="label">
