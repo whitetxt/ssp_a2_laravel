@@ -11,7 +11,7 @@ class PizzaController extends Controller
      */
     public function index()
     {
-        return view('pizza.index');
+        return view('pizza.view');
     }
 
     /**
@@ -19,7 +19,7 @@ class PizzaController extends Controller
      */
     public function create()
     {
-        //
+        return view('pizza.create');
     }
 
     /**

@@ -10,7 +10,7 @@
                 </x-nav-link>
             </li>
             <li>
-                <x-nav-link :href="route('pizza.index')" :active="request()->routeIs('pizza.index')">
+                <x-nav-link :href="route('pizza.view')" :active="request()->routeIs('pizza.view')">
                     {{ __('Pizza') }}
                 </x-nav-link>
             </li>

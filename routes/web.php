@@ -18,7 +18,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     
-    Route::get('/pizza', [PizzaController::class, 'index'])->name('pizza.index');
+    Route::get('/pizza', [PizzaController::class, 'index'])->name('pizza.view');
+    Route::get('/pizza/create', [PizzaController::class, 'create'])->name('pizza.create');
     
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UsersController::class, 'create'])->name('users.create');
