@@ -18,7 +18,7 @@
             </div>
         </div>
 
-        <fieldset class="fieldset dark:bg-gray-800 w-xs bg-base-100 border border-base-300 p-4 rounded-box flex-grow">
+        <fieldset class="fieldset dark:bg-base-300 w-xs bg-base-100 border border-base-300 p-4 rounded-box flex-grow">
             <legend class="fieldset-legend text-xl">Add a pizza</legend>
 
             <label class="form-control w-full">

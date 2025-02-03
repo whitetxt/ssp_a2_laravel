@@ -19,7 +19,7 @@
             </div>
         </div>
 
-        <fieldset class="dark:bg-gray-800 w-xs bg-base-100 border border-base-300 pt-0 rounded-box flex-grow">
+        <fieldset class="dark:bg-base-300 w-xs bg-base-100 border border-base-300 pt-0 rounded-box flex-grow">
             <span class="hidden text-2xl bg-error text-error-content p-4" id="error"></span>
             <fieldset class="fieldset p-4 gap-2 flex flex-col">
                 <label class="floating-label">
