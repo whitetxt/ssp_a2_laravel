@@ -10,13 +10,13 @@
                 </x-nav-link>
             </li>
             <li>
-                <x-nav-link :href="route('pizza.view')" :active="request()->routeIs('pizza.view')">
+                <x-nav-link :href="route('pizza.view')" :active="request()->routeIs('pizza.*')">
                     {{ __('Pizza') }}
                 </x-nav-link>
             </li>
             @if (Auth::user()->is_admin == 1)
             <li>
-                <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.index')">
+                <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
                     {{ __('Users') }}
                 </x-nav-link>
             </li>
