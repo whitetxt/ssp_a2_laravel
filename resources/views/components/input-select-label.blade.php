@@ -2,7 +2,7 @@
 
 <label class="select">
     <span class="label">{{ $label }}</span>
-    <select>
+    <select {{ $attributes->merge(['class' => 'select']) }}>
         {{ $slot }}
     </select>
 </label>
