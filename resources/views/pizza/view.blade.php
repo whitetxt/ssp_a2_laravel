@@ -27,7 +27,7 @@
                 <tr>
                     <td>
                         <div class="avatar">
-                            <div class="mask mask-squircle h-12 w-12">
+                            <div class="h-12 w-12 rounded">
                                 <img src="<?=$pizza->image_url?>" alt="Image of <?=$pizza->name?> pizza" />
                             </div>
                         </div>
