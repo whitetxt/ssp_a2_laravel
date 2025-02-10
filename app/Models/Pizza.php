@@ -12,4 +12,8 @@ class Pizza extends Model
     protected $keyType = 'string';
 
     public $incrementing = true;
+
+    public function category() {
+        return $this->belongsTo(Category::class, 'category_id');
+    }
 }

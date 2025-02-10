@@ -15,7 +15,7 @@ class PizzaController extends Controller
      */
     public function index()
     {
-        return view('pizza.view', ['pizzas' => Pizza::all()]);
+        return view('pizza.view', ['pizzas' => Pizza::with('category')->get()]);
     }
 
     /**
