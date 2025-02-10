@@ -12,9 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('pizza', function (Blueprint $table) {
-            $table->id();
             $table->timestamps();
-            $table->text('name');
+            $table->text('name')->unique();
             $table->text('description');
             $table->decimal('small_price');
             $table->decimal('medium_price');

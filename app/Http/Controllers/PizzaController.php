@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PizzaStoreRequest;
 use Illuminate\Http\Request;
 use App\Models\Pizza;
 use App\Models\Category;
@@ -20,30 +21,27 @@ class PizzaController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create($success = null, $error = null)
+    public function create()
     {
-        return view('pizza.create', ['categories' => Category::all(), 'success' => $success, 'error' => $error]);
+        return view('pizza.create', ['categories' => Category::all()]);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(PizzaStoreRequest $request)
     {
-        if (!$request->has(['name', 'description', 'small_p', 'medium_p', 'large_p', 'image'])) {
-            return $this->create(false, 'Please fill all the fields');
-            // return view('pizza.create', ['success' => false, 'error' => 'Please fill all the fields']);
-        }
-        $name = $request->string('name')->trim();
-        $description = $request->string('description')->trim();
-        $small_price = $request->input('small_p');
-        $medium_price = $request->input('medium_p');
-        $large_price = $request->input('large_p');
-        $category = $request->integer('category');
+        $validated = $request->validated();
+        $name = $validated['name'];
+        $description = $validated['description'];
+        $small_price = $validated['small_p'];
+        $medium_price = $validated['medium_p'];
+        $large_price = $validated['large_p'];
+        $category = $validated['category'];
         $category_model = Category::where('id', $category)->firstOrFail();
-        $image = $request->file('image');
-        $file_path = 'public/pizzas/' . $name . '.' . $image->getClientOriginalExtension();
-        Storage::disk('local')->put($file_path, file_get_contents($request->file('image')));
+        $image = $validated['image'];
+        $file_path = 'pizzas/' . $name . '.' . $image->getClientOriginalExtension();
+        Storage::disk('public')->put($file_path, file_get_contents($request->file('image')));
         $pizza = new Pizza;
         $pizza->name = $name;
         $pizza->description = $description;
@@ -51,10 +49,9 @@ class PizzaController extends Controller
         $pizza->medium_price = $medium_price;
         $pizza->large_price = $large_price;
         $pizza->category_id = $category_model->id;
-        $pizza->image_url = $file_path;
+        $pizza->image_url = Storage::url($file_path);
         $pizza->save();
-        return $this->create(true);
-        return view('pizza.create', ['success' => true]);
+        return redirect()->route('pizza.index');
     }
 
     /**

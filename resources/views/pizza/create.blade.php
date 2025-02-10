@@ -11,10 +11,12 @@
             @csrf
             <fieldset class="fieldset dark:bg-base-300 bg-base-100 border border-base-300 p-4 rounded-box w-full">
                 <legend class="fieldset-legend text-xl">Add a pizza</legend>
-                @if (isset($error))
-                <div class="w-full bg-error p-2">
-                    <span class="text-xl text-error-content"><?=$error?></span>
+                @if (count($errors) > 0)
+                @foreach ($errors->all() as $message)
+                <div class="w-full bg-error p-2 flex flex-col">
+                    <span class="text-xl text-error-content">{{ $message }}</span>
                 </div>
+                @endforeach
                 @endif
                 @if (isset($success) && $success == true)
                 <div class="w-full bg-success p-2">
