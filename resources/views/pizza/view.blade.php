@@ -14,7 +14,6 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th></th>
                         <th>Image</th>
                         <th>Name</th>
                         <th>Description</th>
@@ -27,9 +26,6 @@
                 @foreach ($pizzas as $pizza)
                 <tr>
                     <td>
-                        <input type="checkbox" class="checkbox" />
-                    </td>
-                    <td>
                         <div class="avatar">
                             <div class="mask mask-squircle h-12 w-12">
                                 <img src="<?=$pizza->image_url?>" alt="Image of <?=$pizza->name?> pizza" />
@@ -38,15 +34,15 @@
                     </td>
                     <td><?=$pizza->name?></td>
                     <td><?=$pizza->description?></td>
-                    <td><?=$pizza->small_price?></td>
-                    <td><?=$pizza->medium_price?></td>
-                    <td><?=$pizza->large_price?></td>
+                    <td>£<?=$pizza->small_price?></td>
+                    <td>£<?=$pizza->medium_price?></td>
+                    <td>£<?=$pizza->large_price?></td>
                     <td><?=$pizza->category->name?></td>
                 </tr>
                 @endforeach
             </table>
             @else
-            <div class="prose">
+            <div>
                 <span class="text-primary text-2xl font-bold">No pizzas found!</span>
             </div>
             @endif
