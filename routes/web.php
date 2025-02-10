@@ -20,6 +20,7 @@ Route::middleware('auth')->group(function () {
     
     Route::get('/pizza', [PizzaController::class, 'index'])->name('pizza.view');
     Route::get('/pizza/create', [PizzaController::class, 'create'])->name('pizza.create');
+    Route::post('/pizza/store', [PizzaController::class, 'store'])->name('pizza.store');
     
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UsersController::class, 'create'])->name('users.create');

@@ -7,46 +7,51 @@
     <div class="flex gap-8 px-16 py-12">
         @include('pizza.partials.menu')
 
-        <fieldset class="fieldset dark:bg-base-300 w-xs bg-base-100 border border-base-300 p-4 rounded-box flex-grow">
-            <legend class="fieldset-legend text-xl">Add a pizza</legend>
-
-            <x-input-label label="Pizza Name" type="text" placeholder="Pizza Name"></x-input-label>
-
-            <x-input-textarea-label label="Description"></x-input-textarea-label>
-
-            <fieldset class="fieldset flex flex-row gap-4">
-                <legend class="fieldset-legend">Prices (£)</legend>
-                <div class="join join-vertical">
-                    <label class="input input-bordered flex items-center gap-2 join-item">
-                        £
-                        <input type="text" class="grow border-none" placeholder="Small Price" />
-                    </label>
-                    <label class="input input-bordered flex items-center gap-2 join-item">
-                        £
-                        <input type="text" class="grow border-none" placeholder="Medium Price" />
-                    </label>
-                    <label class="input input-bordered flex items-center gap-2 join-item">
-                        £
-                        <input type="text" class="grow border-none" placeholder="Large Price" />
-                    </label>
+        <form action="<?=route('pizza.store')?>" method="POST" enctype="multipart/form-data" class="flex-grow w-full">
+            @csrf
+            <fieldset class="fieldset dark:bg-base-300 bg-base-100 border border-base-300 p-4 rounded-box w-full">
+                <legend class="fieldset-legend text-xl">Add a pizza</legend>
+                @if (isset($error))
+                <div class="w-full bg-error p-2">
+                    <span class="text-xl text-error-content"><?=$error?></span>
                 </div>
+                @endif
+                @if (isset($success) && $success == true)
+                <div class="w-full bg-success p-2">
+                    <span class="text-xl text-success-content">Pizza created!</span>
+                </div>
+                @endif
+                <x-input-label label="Pizza Name" type="text" placeholder="Pizza Name" name="name"></x-input-label>
+                <x-input-textarea-label label="Description" name="description"></x-input-textarea-label>
+                <fieldset class="fieldset flex flex-row gap-4">
+                    <legend class="fieldset-legend">Prices (£)</legend>
+                    <div class="join join-vertical">
+                        <label class="input input-bordered flex items-center gap-2 join-item">
+                            £
+                            <input type="text" class="grow border-none" placeholder="Small Price" name="small_p" />
+                        </label>
+                        <label class="input input-bordered flex items-center gap-2 join-item">
+                            £
+                            <input type="text" class="grow border-none" placeholder="Medium Price" name="medium_p" />
+                        </label>
+                        <label class="input input-bordered flex items-center gap-2 join-item">
+                            £
+                            <input type="text" class="grow border-none" placeholder="Large Price" name="large_p" />
+                        </label>
+                    </div>
+                </fieldset>
+                <x-input-select-label label="Category" name="category">
+                    <option disabled selected>Pick one</option>
+                    @foreach ($categories as $category)
+                    <option value="<?=$category->id?>"><?=$category->name?></option>
+                    @endforeach
+                </x-input-select-label>
+                <fieldset class="fieldset w-full max-w-xs">
+                    <legend class="fieldset-legend">Image</legend>
+                    <input type="file" class="file-input file-input-bordered w-full max-w-xs" name="image" />
+                </fieldset>
+                <button class="btn btn-primary mt-4" type="submit">Add Pizza</button>
             </fieldset>
-
-            <x-input-select-label label="Category">
-                <option disabled selected>Pick one</option>
-                <option value="meat">Meat</option>
-                <option value="vegetarian">Vegetarian</option>
-                <option value="vegan">Vegan</option>
-                <option value="gf">Gluten Free</option>
-            </x-input-select-label>
-
-            <fieldset class="fieldset w-full max-w-xs">
-                <legend class="fieldset-legend">Image</legend>
-                <input type="file" class="file-input file-input-bordered w-full max-w-xs" />
-            </fieldset>
-
-            <button class="btn btn-primary mt-4">Add Pizza</button>
-        </fieldset>
+        </form>
     </div>
-
 </x-app-layout>
