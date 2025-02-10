@@ -8,63 +8,42 @@
         @include('pizza.partials.menu')
 
         <fieldset class="fieldset dark:bg-base-300 w-xs bg-base-100 border border-base-300 p-4 rounded-box flex-grow">
-            <legend class="fieldset-legend text-xl">Add a pizza</legend>
+            <legend class="fieldset-legend text-xl">Pizzas</legend>
 
-            <label class="form-control w-full">
-                <div class="label">
-                    <span class="label-text">Pizza Name</span>
-                </div>
-                <input type="text" placeholder="Pizza Name" class="input input-bordered w-full" />
-            </label>
-
-            <label class="form-control">
-                <div class="label">
-                    <span class="label-text">Description</span>
-                </div>
-                <textarea class="textarea textarea-bordered min-h-24" placeholder="Pizza Description"></textarea>
-            </label>
-
-            <label class="form-control">
-                <div class="label">
-                    <span class="label-text">Prices (£)</span>
-                </div>
-                <div class="join join-vertical">
-                    <label class="input input-bordered flex items-center gap-2 join-item">
-                        £
-                        <input type="text" class="grow border-none" placeholder="Small Price" />
-                    </label>
-                    <label class="input input-bordered flex items-center gap-2 join-item">
-                        £
-                        <input type="text" class="grow border-none" placeholder="Medium Price" />
-                    </label>
-                    <label class="input input-bordered flex items-center gap-2 join-item">
-                        £
-                        <input type="text" class="grow border-none" placeholder="Large Price" />
-                    </label>
-                </div>
-            </label>
-
-            <label class="form-control w-full max-w-xs">
-                <div class="label">
-                    <span class="label-text">Category</span>
-                </div>
-                <select class="select select-bordered">
-                    <option disabled selected>Pick one</option>
-                    <option value="meat">Meat</option>
-                    <option value="vegetarian">Vegetarian</option>
-                    <option value="vegan">Vegan</option>
-                    <option value="gf">Gluten Free</option>
-                </select>
-            </label>
-
-            <label class="form-control w-full max-w-xs">
-                <div class="label">
-                    <span class="label-text">Image</span>
-                </div>
-                <input type="file" class="file-input file-input-bordered w-full max-w-xs" />
-            </label>
-
-            <button class="btn btn-primary mt-4">Add Pizza</button>
+            @if (count($pizzas) != 0)
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Small Price</th>
+                        <th>Medium Price</th>
+                        <th>Large Price</th>
+                        <th>Category</th>
+                        <th>Image</th>
+                    </tr>
+                </thead>
+                @foreach ($pizzas as $pizza)
+                <tr>
+                    <td>
+                        <input type="checkbox" class="checkbox" />
+                    </td>
+                    <td><?=$pizza->name?></td>
+                    <td><?=$pizza->description?></td>
+                    <td><?=$pizza->small_price?></td>
+                    <td><?=$pizza->medium_price?></td>
+                    <td><?=$pizza->large_price?></td>
+                    <td><?=$pizza->category?></td>
+                    <td><?=$pizza->image_url?></td>
+                </tr>
+                @endforeach
+            </table>
+            @else
+            <div class="prose">
+                <span class="text-primary text-2xl font-bold">No pizzas found!</span>
+            </div>
+            @endif
         </fieldset>
     </div>
 
