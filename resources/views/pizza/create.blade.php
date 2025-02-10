@@ -12,17 +12,10 @@
 
             <x-input-label label="Pizza Name" type="text" placeholder="Pizza Name"></x-input-label>
 
-            <label class="form-control">
-                <div class="label">
-                    <span class="label-text">Description</span>
-                </div>
-                <textarea class="textarea textarea-bordered min-h-24" placeholder="Pizza Description"></textarea>
-            </label>
+            <x-input-textarea-label label="Description"></x-input-textarea-label>
 
-            <label class="form-control flex flex-row gap-4">
-                <div class="label">
-                    <span class="label-text">Prices (£)</span>
-                </div>
+            <fieldset class="fieldset flex flex-row gap-4">
+                <legend class="fieldset-legend">Prices (£)</legend>
                 <div class="join join-vertical">
                     <label class="input input-bordered flex items-center gap-2 join-item">
                         £
@@ -37,7 +30,7 @@
                         <input type="text" class="grow border-none" placeholder="Large Price" />
                     </label>
                 </div>
-            </label>
+            </fieldset>
 
             <x-input-select-label label="Category">
                 <option disabled selected>Pick one</option>
@@ -47,12 +40,10 @@
                 <option value="gf">Gluten Free</option>
             </x-input-select-label>
 
-            <label class="form-control w-full max-w-xs">
-                <div class="label">
-                    <span class="label-text">Image</span>
-                </div>
+            <fieldset class="fieldset w-full max-w-xs">
+                <legend class="fieldset-legend">Image</legend>
                 <input type="file" class="file-input file-input-bordered w-full max-w-xs" />
-            </label>
+            </fieldset>
 
             <button class="btn btn-primary mt-4">Add Pizza</button>
         </fieldset>
