@@ -8,7 +8,8 @@ class Pizza extends Model
 {
     protected $table = 'pizza';
 
-    protected $primaryKey = 'id';
+    protected $primaryKey = 'name';
+    protected $keyType = 'string';
 
     public $incrementing = true;
 }
