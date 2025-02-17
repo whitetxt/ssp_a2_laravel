@@ -2,8 +2,11 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Pizza;
+use App\Models\Category;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 
 class PizzaStoreRequest extends FormRequest
 {
@@ -23,13 +26,20 @@ class PizzaStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|unique:pizza,name|max:255',
-            'description' => 'required',
-            'small_p' => 'required|numeric',
-            'medium_p' => 'required|numeric',
-            'large_p' => 'required|numeric',
-            'category' => 'required|exists:category,id',
-            'image' => 'required|image',
+            'name' => [
+                'required',
+                'max:255',
+                Rule::unique(Pizza::class),
+            ],
+            'description' => ['required'],
+            'small_p' => ['required', 'numeric'],
+            'medium_p' => ['required', 'numeric'],
+            'large_p' => ['required', 'numeric'],
+            'category' => [
+                'required',
+                Rule::exists(Category::class),
+            ],
+            'image' => ['required', 'image'],
         ];
     }
 
