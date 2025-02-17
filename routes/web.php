@@ -24,6 +24,7 @@ Route::middleware('auth')->group(function () {
     
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UsersController::class, 'create'])->name('users.create');
+    Route::post('/users/create', [UsersController::class, 'store'])->name('users.store');
 });
 
 require __DIR__.'/auth.php';

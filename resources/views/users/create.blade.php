@@ -7,41 +7,42 @@
     <div class="flex gap-8 px-16 py-12">
         @include('users.partials.menu')
 
-        <fieldset class="dark:bg-base-300 w-xs bg-base-100 border border-base-300 pt-0 rounded-box flex-grow">
-            <span class="hidden block w-full text-xl bg-error text-error-content p-4" id="error"></span>
-            <fieldset class="fieldset p-4 pt-0 gap-2 flex flex-col">
-                <x-input-label label="Name" type="text" placeholder="Name" name="name"></x-input-label>
-                <x-input-label label="Email" type="text" placeholder="Email" name="email"></x-input-label>
+        <form action="<?=route('users.store')?>" method="POST" enctype="multipart/form-data" class="flex-grow w-full"
+            id="userCreateForm">
+            @csrf
+            <fieldset class="fieldset dark:bg-base-300 bg-base-100 border border-base-300 pt-0 p-4 rounded-box w-full">
+                <legend class="fieldset-legend text-xl">Create a user</legend>
+                @if (count($errors) > 0)
+                @foreach ($errors->all() as $message)
+                <div class="w-full bg-error p-2 flex flex-col">
+                    <span class="text-xl text-error-content">{{ $message }}</span>
+                </div>
+                @endforeach
+                @endif
+                @if (isset($success) && $success == true)
+                <div class="w-full bg-success p-2">
+                    <span class="text-xl text-success-content">User created!</span>
+                </div>
+                @endif
+                <x-input-label label="Name" type="text" placeholder="Name" name="name" required></x-input-label>
+                <x-input-label label="Email" type="text" placeholder="Email" name="email" required></x-input-label>
                 <x-input-checkbox label="Is admin?" name="isAdmin"></x-input-checkbox>
-                <x-input-label label="Temporary Password" type="password" name="tempPass"></x-input-label>
-                <x-input-label label="Password Confirmation" type="password" name="passConf"></x-input-label>
-                <button class="btn btn-primary mt-4" onclick="registerUser()">Create User</button>
+                <x-input-label label="Temporary Password" type="password" name="tempPass" required></x-input-label>
+                <x-input-label label="Password Confirmation" type="password" name="passConf" required></x-input-label>
+                <button class="btn btn-primary mt-4" type="submit">Create User</button>
             </fieldset>
-        </fieldset>
+        </form>
     </div>
 
     <script>
-    function registerUser() {
-        const name = document.querySelector('input[name="name"]').value;
-        const email = document.querySelector('input[name="email"]').value;
-        const isAdmin = document.querySelector('input[name="isAdmin"]').checked;
-        const tempPass = document.querySelector('input[name="tempPass"]');
-        const passConf = document.querySelector('input[name="passConf"]');
-
-        if (tempPass.value.length < 8) {
-            document.getElementById('error').innerText = 'Password must be at least 8 characters';
-            document.getElementById('error').classList.remove('hidden');
-            return;
+    const form = document.getElementById("userCreateForm");
+    const pass = document.querySelector("input[name='tempPass']");
+    const passConf = document.querySelector("input[name='passConf']");
+    form.addEventListener("submit", (e) => {
+        if (pass.value !== passConf.value) {
+            alert("Passwords do not match!");
+            e.preventDefault();
         }
-
-        if (tempPass.value != passConf.value) {
-            document.getElementById('error').innerText = 'Passwords do not match';
-            document.getElementById('error').classList.remove('hidden');
-            return;
-        }
-
-
-    }
+    })
     </script>
-
 </x-app-layout>

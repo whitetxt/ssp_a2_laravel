@@ -24,5 +24,8 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('create-pizza', function (User $user) {
             return $user->is_admin;
         });
+        Gate::define('create-user', function (User $user) {
+            return $user->is_admin;
+        });
     }
 }

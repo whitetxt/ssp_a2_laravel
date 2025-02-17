@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UserCreateRequest;
 use Illuminate\Http\Request;
 use App\Models\User;
 
@@ -26,9 +27,16 @@ class UsersController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(UserCreateRequest $request)
     {
-        //
+        $validated = $request->validated();
+        $user = new User;
+        $user->name = $validated['name'];
+        $user->email = $validated['email'];
+        $user->password = 
+        $user->is_admin = $validated['is_admin'];
+        $user->save();
+        return redirect()->route('pizza.index');
     }
 
     /**

@@ -9,7 +9,7 @@
 
         <form action="<?=route('pizza.store')?>" method="POST" enctype="multipart/form-data" class="flex-grow w-full">
             @csrf
-            <fieldset class="fieldset dark:bg-base-300 bg-base-100 border border-base-300 p-4 rounded-box w-full">
+            <fieldset class="fieldset dark:bg-base-300 bg-base-100 border border-base-300 pt-0 p-4 rounded-box w-full">
                 <legend class="fieldset-legend text-xl">Add a pizza</legend>
                 @if (count($errors) > 0)
                 @foreach ($errors->all() as $message)
