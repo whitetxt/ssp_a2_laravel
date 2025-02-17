@@ -1,11 +1,11 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PizzaController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\UnauthController;
 use App\Http\Controllers\UsersController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UnauthController;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', [UnauthController::class, 'index'])->name('index');
 
@@ -20,7 +20,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/pizza', [PizzaController::class, 'index'])->name('pizza.view');
     Route::get('/pizza/create', [PizzaController::class, 'create'])->name('pizza.create');
     Route::post('/pizza/store', [PizzaController::class, 'store'])->name('pizza.store');
-    Route::get('/pizza/edit', [PizzaController::class, 'edit'])->name('pizza.edit');
+    Route::get('/pizza/edit/{id?}', [PizzaController::class, 'edit'])->name('pizza.edit');
+    Route::patch('/pizza/update/{id?}', [PizzaController::class, 'update'])->name('pizza.update');
+    Route::get('/pizza/data/{id}', [PizzaController::class, 'fetch'])->name('pizza.fetch');
 
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UsersController::class, 'create'])->name('users.create');

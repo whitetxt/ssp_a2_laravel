@@ -7,8 +7,7 @@
     <div class="flex gap-8 px-16 py-12">
         @include('pizza.partials.menu')
 
-        <form action="<?php echo route('pizza.store')?>" method="POST" enctype="multipart/form-data"
-            class="flex-grow w-full">
+        <form action="<?=route('pizza.store')?>" method="POST" enctype="multipart/form-data" class="flex-grow w-full">
             @csrf
             <fieldset class="fieldset dark:bg-base-300 bg-base-100 border border-base-300 pt-0 p-4 rounded-box w-full">
                 <legend class="fieldset-legend text-xl">Edit a Pizza</legend>
@@ -31,22 +30,25 @@
                     <div class="join join-vertical">
                         <label class="input input-bordered flex items-center gap-2 join-item">
                             £
-                            <input type="text" class="grow border-none" placeholder="Small Price" name="small_p" />
+                            <input type="text" class="grow border-none" placeholder="Small Price" name="small_p"
+                                value="<?=$pizza->small_price?>" />
                         </label>
                         <label class="input input-bordered flex items-center gap-2 join-item">
                             £
-                            <input type="text" class="grow border-none" placeholder="Medium Price" name="medium_p" />
+                            <input type="text" class="grow border-none" placeholder="Medium Price" name="medium_p"
+                                value="<?=$pizza->small_price?>" />
                         </label>
                         <label class="input input-bordered flex items-center gap-2 join-item">
                             £
-                            <input type="text" class="grow border-none" placeholder="Large Price" name="large_p" />
+                            <input type="text" class="grow border-none" placeholder="Large Price" name="large_p"
+                                value="<?=$pizza->small_price?>" />
                         </label>
                     </div>
                 </fieldset>
                 <x-input-select-label label="Category" name="category">
                     <option disabled selected>Pick one</option>
                     @foreach ($categories as $category)
-                    <option value="<?php echo $category->id?>"><?php echo $category->name?></option>
+                    <option value="<?=$category->id?>"><?=$category->name?></option>
                     @endforeach
                 </x-input-select-label>
                 <fieldset class="fieldset w-full max-w-xs">

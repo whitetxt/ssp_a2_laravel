@@ -1,11 +1,12 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Http\Requests\PizzaStoreRequest;
-use App\Models\Category;
 use App\Models\Pizza;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\PizzaStoreRequest;
+use Illuminate\Support\Facades\Response;
 
 class PizzaController extends Controller
 {
@@ -41,15 +42,15 @@ class PizzaController extends Controller
         $image          = $validated['image'];
         $file_path      = 'pizzas/' . $name . '.' . $image->getClientOriginalExtension();
         Storage::disk('public')->put($file_path, file_get_contents($request->file('image')));
-        $pizza               = new Pizza;
-        $pizza->name         = $name;
-        $pizza->description  = $description;
-        $pizza->small_price  = $small_price;
-        $pizza->medium_price = $medium_price;
-        $pizza->large_price  = $large_price;
-        $pizza->category_id  = $category_model->id;
-        $pizza->image_url    = Storage::url($file_path);
-        $pizza->save();
+        Pizza::create([
+            'name'         => $name,
+            'description'  => $description,
+            'small_price'  => $small_price,
+            'medium_price' => $medium_price,
+            'large_price'  => $large_price,
+            'category_id'  => $category_model->id,
+            'image_url'    => Storage::url($file_path),
+        ]);
         return redirect()->route('pizza.index');
     }
 
@@ -64,15 +65,19 @@ class PizzaController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(string $id = null)
     {
-        return view('pizza.edit', ['pizzas' => Pizza::with('category')->get()]);
+        if ($id != null) {
+            return view('pizza.edit', ['pizza' => Pizza::with('category')->get()->where('name', '=', $id), 'categories' => Category::all()]);
+        } else {
+            return view('pizza.editnone', ['pizzas' => Pizza::with('category')->get(), 'categories' => Category::all()]);
+        }
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, string $id = null)
     {
         //
     }
@@ -83,5 +88,14 @@ class PizzaController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    /**
+     * Fetch details for the resource
+     * @param string $id ID to fetch
+     */
+    public function fetch(string $id)
+    {
+        return Response::json(Pizza::with('category')->get()->where('name', '=', $id)->first());
     }
 }
