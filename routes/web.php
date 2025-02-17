@@ -18,11 +18,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/pizza', [PizzaController::class, 'index'])->name('pizza.view');
+    Route::get('/pizza/data/{id}', [PizzaController::class, 'fetch'])->name('pizza.fetch');
+});
+
+Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/pizza/create', [PizzaController::class, 'create'])->name('pizza.create');
     Route::post('/pizza/store', [PizzaController::class, 'store'])->name('pizza.store');
     Route::get('/pizza/edit/{id?}', [PizzaController::class, 'edit'])->name('pizza.edit');
     Route::patch('/pizza/update/{id?}', [PizzaController::class, 'update'])->name('pizza.update');
-    Route::get('/pizza/data/{id}', [PizzaController::class, 'fetch'])->name('pizza.fetch');
 
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UsersController::class, 'create'])->name('users.create');

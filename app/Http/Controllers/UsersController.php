@@ -1,11 +1,11 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Http\Requests\UserCreateRequest;
 use App\Models\User;
-use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Auth\Events\Registered;
+use App\Http\Requests\UserCreateRequest;
 
 class UsersController extends Controller
 {
@@ -34,8 +34,9 @@ class UsersController extends Controller
         $user      = User::create([
             'name'                 => $validated['name'],
             'email'                => $validated['email'],
-            'password'             => Hash::make($request->password),
+            'password'             => Hash::make($validated['tempPass']),
             'password_needs_reset' => true,
+            'is_admin'             => $validated['isAdmin'] ?? false,
         ]);
         event(new Registered($user));
         return redirect()->route('users.index');
