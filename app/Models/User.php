@@ -1,8 +1,6 @@
 <?php
-
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -21,6 +19,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'password_needs_reset',
+        'is_admin',
     ];
 
     /**
@@ -41,8 +41,10 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'email_verified_at'    => 'datetime',
+            'password'             => 'hashed',
+            'password_needs_reset' => 'boolean',
+            'is_admin'             => 'boolean',
         ];
     }
 }

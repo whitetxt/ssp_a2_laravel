@@ -1,12 +1,12 @@
 <?php
-
 namespace App\Http\Requests;
 
-use App\Models\Pizza;
 use App\Models\Category;
+use App\Models\Pizza;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\File;
 
 class PizzaStoreRequest extends FormRequest
 {
@@ -26,40 +26,54 @@ class PizzaStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => [
+            'name'        => [
                 'required',
                 'max:255',
                 Rule::unique(Pizza::class),
             ],
-            'description' => ['required'],
-            'small_p' => ['required', 'numeric'],
-            'medium_p' => ['required', 'numeric'],
-            'large_p' => ['required', 'numeric'],
-            'category' => [
+            'description' => [
+                'required',
+            ],
+            'small_p'     => [
+                'required',
+                'numeric',
+            ],
+            'medium_p'    => [
+                'required',
+                'numeric',
+            ],
+            'large_p'     => [
+                'required',
+                'numeric',
+            ],
+            'category'    => [
                 'required',
                 Rule::exists(Category::class),
             ],
-            'image' => ['required', 'image'],
+            'image'       => [
+                'required',
+                File::image(),
+            ],
         ];
     }
 
     public function messages(): array
     {
         return [
-            'name.required' => 'Pizza name is required',
-            'name.unique' => 'Pizza name must be unique',
-            'name.max' => 'Pizza name must be less than 255 characters',
+            'name.required'        => 'Pizza name is required',
+            'name.unique'          => 'Pizza name must be unique',
+            'name.max'             => 'Pizza name must be less than 255 characters',
             'description.required' => 'Description is required',
-            'small_p.required' => 'Small pizza price is required',
-            'small_p.decimal' => 'Small pizza price must be a decimal number',
-            'medium_p.required' => 'Medium pizza price is required',
-            'medium_p.decimal' => 'Medium pizza price must be a decimal number',
-            'large_p.required' => 'Large pizza price is required',
-            'large_p.decimal' => 'Large pizza price must be a decimal number',
-            'category.required' => 'Category is required',
-            'category.exists' => 'Category does not exist',
-            'image.required' => 'Image is required',
-            'image.image' => 'Image must be an image'
+            'small_p.required'     => 'Small pizza price is required',
+            'small_p.decimal'      => 'Small pizza price must be a decimal number',
+            'medium_p.required'    => 'Medium pizza price is required',
+            'medium_p.decimal'     => 'Medium pizza price must be a decimal number',
+            'large_p.required'     => 'Large pizza price is required',
+            'large_p.decimal'      => 'Large pizza price must be a decimal number',
+            'category.required'    => 'Category is required',
+            'category.exists'      => 'Category does not exist',
+            'image.required'       => 'Image is required',
+            'image.image'          => 'Image must be an image',
         ];
     }
 }

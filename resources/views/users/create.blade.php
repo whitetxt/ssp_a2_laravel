@@ -7,8 +7,8 @@
     <div class="flex gap-8 px-16 py-12">
         @include('users.partials.menu')
 
-        <form action="<?=route('users.store')?>" method="POST" enctype="multipart/form-data" class="flex-grow w-full"
-            id="userCreateForm">
+        <form action="<?php echo route('users.store')?>" method="POST" enctype="multipart/form-data"
+            class="flex-grow w-full" id="userCreateForm">
             @csrf
             <fieldset class="fieldset dark:bg-base-300 bg-base-100 border border-base-300 pt-0 p-4 rounded-box w-full">
                 <legend class="fieldset-legend text-xl">Create a user</legend>

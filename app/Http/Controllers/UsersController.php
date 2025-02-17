@@ -1,10 +1,11 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UserCreateRequest;
-use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class UsersController extends Controller
 {
@@ -30,13 +31,14 @@ class UsersController extends Controller
     public function store(UserCreateRequest $request)
     {
         $validated = $request->validated();
-        $user = new User;
-        $user->name = $validated['name'];
-        $user->email = $validated['email'];
-        $user->password = 
-        $user->is_admin = $validated['is_admin'];
-        $user->save();
-        return redirect()->route('pizza.index');
+        $user      = User::create([
+            'name'                 => $validated['name'],
+            'email'                => $validated['email'],
+            'password'             => Hash::make($request->password),
+            'password_needs_reset' => true,
+        ]);
+        event(new Registered($user));
+        return redirect()->route('users.index');
     }
 
     /**
