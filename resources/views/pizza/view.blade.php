@@ -14,6 +14,7 @@
             <table class="table">
                 <thead>
                     <tr>
+                        <th></th>
                         <th>Image</th>
                         <th>Name</th>
                         <th>Description</th>
@@ -26,9 +27,12 @@
                 @foreach ($pizzas as $pizza)
                 <tr>
                     <td>
+                        <input type="radio" name="selected" class="radio radio-primary" data-name="<?=$pizza->name?>" />
+                    </td>
+                    <td>
                         <div class="avatar">
                             <div class="h-12 w-12 rounded">
-                                <img src="<?=$pizza->image_url?>" alt="Image of <?=$pizza->name?> pizza" />
+                                <img src="<?=$pizza->image_url?>" alt="Image of <?=$pizza->name?>" />
                             </div>
                         </div>
                     </td>
