@@ -82,6 +82,38 @@ class PizzaController extends Controller
         $validated     = $request->validated();
         $original_name = $validated['original_name'];
         $pizza         = Pizza::where('name', $original_name)->firstOrFail();
+        $name          = $validated['name'];
+        if ($name != $original_name) {
+            $existing_pizza = Pizza::where('name', $name)->first();
+            if ($existing_pizza != null) {
+                return redirect()->route('pizza.edit', ['id' => $original_name])->withErrors('Pizza name must be unique');
+            }
+        }
+        $pizza->name = $name;
+
+        $description        = $validated['description'];
+        $pizza->description = $description;
+
+        $small_price         = $validated['small_p'];
+        $medium_price        = $validated['medium_p'];
+        $large_price         = $validated['large_p'];
+        $pizza->small_price  = $small_price;
+        $pizza->medium_price = $medium_price;
+        $pizza->large_price  = $large_price;
+
+        $category           = $validated['category'];
+        $category_model     = Category::where('id', $category)->firstOrFail();
+        $pizza->category_id = $category_model->id;
+
+        if (array_key_exists('image', $validated)) {
+            $image     = $validated['image'];
+            $file_path = 'pizzas/' . $name . '.' . $image->getClientOriginalExtension();
+            Storage::disk('public')->put($file_path, file_get_contents($request->file('image')));
+            $pizza->image_url = Storage::url($file_path);
+        }
+
+        $pizza->save();
+        return redirect()->route('pizza.view');
     }
 
     /**

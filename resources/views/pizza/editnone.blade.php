@@ -24,7 +24,7 @@
                 </div>
                 @endif
                 <div>
-                    <x-input-select-label label="Select a pizza" id="pizzaSelect" name="id">
+                    <x-input-select-label label="Select a pizza" id="pizzaSelect" name="original_name">
                         <option selected disabled value="none">Choose one</option>
                         @foreach ($pizzas as $pizza)
                         <option value="<?=$pizza->name?>"><?=$pizza->name?></option>
@@ -61,7 +61,7 @@
                     <legend class="fieldset-legend">Image</legend>
                     <input type="file" class="file-input file-input-bordered w-full max-w-xs" name="image" />
                 </fieldset>
-                <button class="btn btn-primary mt-4" type="submit">Add Pizza</button>
+                <button class="btn btn-primary mt-4" type="submit">Save Changes</button>
             </fieldset>
         </form>
     </div>

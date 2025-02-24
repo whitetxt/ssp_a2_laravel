@@ -34,7 +34,6 @@ class PizzaUpdateRequest extends FormRequest
             'name'          => [
                 'required',
                 'max:255',
-                Rule::unique(Pizza::class),
             ],
             'description'   => [
                 'required',
@@ -53,10 +52,9 @@ class PizzaUpdateRequest extends FormRequest
             ],
             'category'      => [
                 'required',
-                Rule::exists(Category::class),
+                Rule::exists(Category::class, 'id'),
             ],
             'image'         => [
-                'required',
                 File::image(),
             ],
         ];
@@ -77,7 +75,6 @@ class PizzaUpdateRequest extends FormRequest
             'large_p.decimal'      => 'Large pizza price must be a decimal number',
             'category.required'    => 'Category is required',
             'category.exists'      => 'Category does not exist',
-            'image.required'       => 'Image is required',
             'image.image'          => 'Image must be an image',
         ];
     }
