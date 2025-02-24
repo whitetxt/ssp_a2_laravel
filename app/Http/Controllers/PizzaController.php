@@ -3,10 +3,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Pizza;
 use App\Models\Category;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\PizzaStoreRequest;
 use Illuminate\Support\Facades\Response;
+use App\Http\Requests\PizzaUpdateRequest;
 
 class PizzaController extends Controller
 {
@@ -77,9 +77,11 @@ class PizzaController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id = null)
+    public function update(PizzaUpdateRequest $request)
     {
-        //
+        $validated     = $request->validated();
+        $original_name = $validated['original_name'];
+        $pizza         = Pizza::where('name', $original_name)->firstOrFail();
     }
 
     /**

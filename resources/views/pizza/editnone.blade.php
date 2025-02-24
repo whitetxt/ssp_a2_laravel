@@ -23,12 +23,15 @@
                     <span class="text-xl text-success-content">Pizza created!</span>
                 </div>
                 @endif
-                <x-input-select-label label="Select a pizza" id="pizzaSelect" name="id">
-                    <option selected disabled value="none">Choose one</option>
-                    @foreach ($pizzas as $pizza)
-                    <option value="<?=$pizza->name?>"><?=$pizza->name?></option>
-                    @endforeach
-                </x-input-select-label>
+                <div>
+                    <x-input-select-label label="Select a pizza" id="pizzaSelect" name="id">
+                        <option selected disabled value="none">Choose one</option>
+                        @foreach ($pizzas as $pizza)
+                        <option value="<?=$pizza->name?>"><?=$pizza->name?></option>
+                        @endforeach
+                    </x-input-select-label>
+                    <span class="ml-2 loading loading-spinner hidden" id="loadingInfo"></span>
+                </div>
                 <x-input-label label="Pizza Name" type="text" placeholder="Pizza Name" name="name"></x-input-label>
                 <x-input-textarea-label label="Description" name="description"></x-input-textarea-label>
                 <fieldset class="fieldset flex flex-row gap-4">
@@ -64,26 +67,34 @@
     </div>
     <script>
     const pizzaSelect = document.getElementById("pizzaSelect");
-    document.querySelector('input[name="name"]').value = null;
-    document.querySelector('textarea[name="description"]').value = null;
-    document.querySelector('input[name="small_p"]').value = null;
-    document.querySelector('input[name="medium_p"]').value = null;
-    document.querySelector('input[name="large_p"]').value = null;
-    document.querySelector('select[name="category"]').value = null;
+    const name = document.querySelector('input[name="name"]');
+    const description = document.querySelector('textarea[name="description"]');
+    const small_p = document.querySelector('input[name="small_p"]');
+    const medium_p = document.querySelector('input[name="medium_p"]');
+    const large_p = document.querySelector('input[name="large_p"]');
+    const category = document.querySelector('select[name="category"]');
+    name.value = null;
+    description.value = null;
+    small_p.value = null;
+    medium_p.value = null;
+    large_p.value = null;
+    category.value = null;
     pizzaSelect.value = "none";
     pizzaSelect.addEventListener("change", (e) => {
+        document.querySelector('#loadingInfo').classList.remove('hidden');
         if (e.target.value === "none") {
             return;
         }
         fetch(`/pizza/data/${e.target.value}`)
             .then((res) => res.json())
             .then((data) => {
-                document.querySelector('input[name="name"]').value = data.name;
-                document.querySelector('textarea[name="description"]').value = data.description;
-                document.querySelector('input[name="small_p"]').value = data.small_price;
-                document.querySelector('input[name="medium_p"]').value = data.medium_price;
-                document.querySelector('input[name="large_p"]').value = data.large_price;
-                document.querySelector('select[name="category"]').value = data.category_id;
+                name.value = data.name;
+                description.value = data.description;
+                small_p.value = data.small_price;
+                medium_p.value = data.medium_price;
+                large_p.value = data.large_price;
+                category.value = data.category_id;
+                document.querySelector('#loadingInfo').classList.add('hidden');
             });
     });
     </script>
