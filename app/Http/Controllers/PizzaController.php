@@ -6,6 +6,7 @@ use App\Models\Category;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\PizzaStoreRequest;
 use Illuminate\Support\Facades\Response;
+use App\Http\Requests\PizzaDeleteRequest;
 use App\Http\Requests\PizzaUpdateRequest;
 
 class PizzaController extends Controller
@@ -116,12 +117,21 @@ class PizzaController extends Controller
         return redirect()->route('pizza.view');
     }
 
+    public function delete()
+    {
+        return view('pizza.delete', ['pizzas' => Pizza::with('category')->get()]);
+    }
+
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(PizzaDeleteRequest $request)
     {
-        //
+        $validated = $request->validated();
+        $name      = $validated['name'];
+        $pizza     = Pizza::where('name', $name)->firstOrFail();
+        $pizza->delete();
+        return redirect()->route('pizza.view');
     }
 
     /**

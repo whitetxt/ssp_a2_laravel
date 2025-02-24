@@ -26,6 +26,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::post('/pizza/store', [PizzaController::class, 'store'])->name('pizza.store');
     Route::get('/pizza/edit/{id?}', [PizzaController::class, 'edit'])->name('pizza.edit');
     Route::post('/pizza/update', [PizzaController::class, 'update'])->name('pizza.update');
+    Route::get('/pizza/delete', [PizzaController::class, 'delete'])->name('pizza.delete');
+    Route::post('/pizza/delete', [PizzaController::class, 'destroy'])->name('pizza.destroy');
 
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UsersController::class, 'create'])->name('users.create');
