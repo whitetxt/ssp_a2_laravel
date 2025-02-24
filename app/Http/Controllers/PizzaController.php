@@ -68,7 +68,7 @@ class PizzaController extends Controller
     public function edit(string $id = null)
     {
         if ($id != null) {
-            return view('pizza.edit', ['pizza' => Pizza::with('category')->get()->where('name', '=', $id), 'categories' => Category::all()]);
+            return view('pizza.edit', ['pizza' => Pizza::with('category')->get()->where('name', '=', $id)->first(), 'categories' => Category::all()]);
         } else {
             return view('pizza.editnone', ['pizzas' => Pizza::with('category')->get(), 'categories' => Category::all()]);
         }

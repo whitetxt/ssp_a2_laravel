@@ -23,30 +23,32 @@
                     <span class="text-xl text-success-content">Pizza created!</span>
                 </div>
                 @endif
-                <x-input-label label="Pizza Name" type="text" placeholder="Pizza Name" name="name"></x-input-label>
-                <x-input-textarea-label label="Description" name="description"></x-input-textarea-label>
+                <x-input-label label="Pizza Name" type="text" placeholder="Pizza Name" name="name"
+                    value="{{ $pizza->name }}">
+                </x-input-label>
+                <x-input-textarea-label label="Description" name="description">{{ $pizza->description }}
+                </x-input-textarea-label>
                 <fieldset class="fieldset flex flex-row gap-4">
                     <legend class="fieldset-legend">Prices (£)</legend>
                     <div class="join join-vertical">
                         <label class="input input-bordered flex items-center gap-2 join-item">
                             £
                             <input type="text" class="grow border-none" placeholder="Small Price" name="small_p"
-                                value="<?=$pizza->small_price?>" />
+                                value="{{ $pizza->small_price }}" />
                         </label>
                         <label class="input input-bordered flex items-center gap-2 join-item">
                             £
                             <input type="text" class="grow border-none" placeholder="Medium Price" name="medium_p"
-                                value="<?=$pizza->small_price?>" />
+                                value="{{ $pizza->medium_price }}" />
                         </label>
                         <label class="input input-bordered flex items-center gap-2 join-item">
                             £
                             <input type="text" class="grow border-none" placeholder="Large Price" name="large_p"
-                                value="<?=$pizza->small_price?>" />
+                                value="{{ $pizza->large_price }}" />
                         </label>
                     </div>
                 </fieldset>
-                <x-input-select-label label="Category" name="category">
-                    <option disabled selected>Pick one</option>
+                <x-input-select-label label="Category" name="category" value="{{ $pizza->category_id }}">
                     @foreach ($categories as $category)
                     <option value="<?=$category->id?>"><?=$category->name?></option>
                     @endforeach
@@ -55,7 +57,7 @@
                     <legend class="fieldset-legend">Image</legend>
                     <input type="file" class="file-input file-input-bordered w-full max-w-xs" name="image" />
                 </fieldset>
-                <button class="btn btn-primary mt-4" type="submit">Add Pizza</button>
+                <button class="btn btn-primary mt-4" type="submit">Save Changes</button>
             </fieldset>
         </form>
     </div>
