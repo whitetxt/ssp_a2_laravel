@@ -52,7 +52,7 @@ class PizzaController extends Controller
             'category_id'  => $category_model->id,
             'image_url'    => Storage::url($file_path),
         ]);
-        return redirect()->route('pizza.index');
+        return redirect()->route('pizza.view');
     }
 
     /**
@@ -69,7 +69,7 @@ class PizzaController extends Controller
     public function edit(string $id = null)
     {
         if ($id != null) {
-            return view('pizza.edit', ['pizza' => Pizza::with('category')->get()->where('name', '=', $id)->first(), 'categories' => Category::all()]);
+            return view('pizza.edit', ['pizza' => Pizza::with('category')->get()->where('id', '=', $id)->first(), 'categories' => Category::all()]);
         } else {
             return view('pizza.editnone', ['pizzas' => Pizza::with('category')->get(), 'categories' => Category::all()]);
         }
@@ -80,16 +80,11 @@ class PizzaController extends Controller
      */
     public function update(PizzaUpdateRequest $request)
     {
-        $validated     = $request->validated();
-        $original_name = $validated['original_name'];
-        $pizza         = Pizza::where('name', $original_name)->firstOrFail();
-        $name          = $validated['name'];
-        if ($name != $original_name) {
-            $existing_pizza = Pizza::where('name', $name)->first();
-            if ($existing_pizza != null) {
-                return redirect()->route('pizza.edit', ['id' => $original_name])->withErrors('Pizza name must be unique');
-            }
-        }
+        $validated = $request->validated();
+        $id        = $validated['id'];
+        $pizza     = Pizza::where('id', $id)->firstOrFail();
+
+        $name        = $validated['name'];
         $pizza->name = $name;
 
         $description        = $validated['description'];
@@ -140,6 +135,10 @@ class PizzaController extends Controller
      */
     public function fetch(string $id)
     {
-        return Response::json(Pizza::with('category')->get()->where('name', '=', $id)->first());
+        return Response::json(Pizza::with('category')
+                ->get()
+                ->where('id', '=', $id)
+                ->first()
+        );
     }
 }

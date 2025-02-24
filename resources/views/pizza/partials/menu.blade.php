@@ -18,7 +18,7 @@
         e.preventDefault();
         const selected = document.querySelector('input[name="selected"]:checked');
         if (selected) {
-            const name = selected.getAttribute('data-name');
+            const name = selected.getAttribute('data-id');
             window.location.href = `/pizza/edit/${name}`;
         } else {
             window.location.href = `/pizza/edit`;

@@ -1,12 +1,12 @@
 <?php
 namespace App\Http\Requests;
 
-use App\Models\Category;
 use App\Models\Pizza;
-use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Gate;
+use App\Models\Category;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rules\File;
+use Illuminate\Foundation\Http\FormRequest;
 
 class PizzaStoreRequest extends FormRequest
 {
@@ -48,7 +48,7 @@ class PizzaStoreRequest extends FormRequest
             ],
             'category'    => [
                 'required',
-                Rule::exists(Category::class),
+                Rule::exists(Category::class, 'id'),
             ],
             'image'       => [
                 'required',

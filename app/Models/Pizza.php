@@ -2,9 +2,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Pizza extends Model
 {
+    use SoftDeletes;
+
     /**
      * @var string
      */
@@ -13,11 +16,7 @@ class Pizza extends Model
     /**
      * @var string
      */
-    protected $primaryKey = 'name';
-    /**
-     * @var string
-     */
-    protected $keyType = 'string';
+    protected $primaryKey = 'id';
 
     /**
      * @var mixed

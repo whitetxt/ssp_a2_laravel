@@ -27,7 +27,7 @@
                 @foreach ($pizzas as $pizza)
                 <tr>
                     <td>
-                        <input type="radio" name="selected" class="radio radio-primary" data-name="<?=$pizza->name?>" />
+                        <input type="radio" name="selected" class="radio radio-primary" data-id="<?=$pizza->id?>" />
                     </td>
                     <td>
                         <div class="avatar">

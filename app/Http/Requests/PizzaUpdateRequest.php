@@ -26,35 +26,35 @@ class PizzaUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'original_name' => [
+            'id'          => [
+                'required',
+                'numeric',
+            ],
+            'name'        => [
                 'required',
                 'max:255',
-                Rule::exists(Pizza::class, 'name'),
+                Rule::unique(Pizza::class, 'name')->ignore($this->id),
             ],
-            'name'          => [
-                'required',
-                'max:255',
-            ],
-            'description'   => [
+            'description' => [
                 'required',
             ],
-            'small_p'       => [
+            'small_p'     => [
                 'required',
                 'numeric',
             ],
-            'medium_p'      => [
+            'medium_p'    => [
                 'required',
                 'numeric',
             ],
-            'large_p'       => [
+            'large_p'     => [
                 'required',
                 'numeric',
             ],
-            'category'      => [
+            'category'    => [
                 'required',
                 Rule::exists(Category::class, 'id'),
             ],
-            'image'         => [
+            'image'       => [
                 File::image(),
             ],
         ];

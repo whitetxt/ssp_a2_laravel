@@ -27,7 +27,7 @@
                     <x-input-select-label label="Select a pizza" id="pizzaSelect" name="original_name">
                         <option selected disabled value="none">Choose one</option>
                         @foreach ($pizzas as $pizza)
-                        <option value="<?=$pizza->name?>"><?=$pizza->name?></option>
+                        <option value="<?=$pizza->id?>"><?=$pizza->name?></option>
                         @endforeach
                     </x-input-select-label>
                     <span class="ml-2 loading loading-spinner hidden" id="loadingInfo"></span>

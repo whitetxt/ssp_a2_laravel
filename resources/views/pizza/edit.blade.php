@@ -23,7 +23,7 @@
                     <span class="text-xl text-success-content">Pizza created!</span>
                 </div>
                 @endif
-                <input type="text" name="original_name" value="{{ $pizza->name }}" hidden />
+                <input type="text" name="id" value="{{ $pizza->id }}" hidden />
                 <x-input-label label="Pizza Name" type="text" placeholder="Pizza Name" name="name"
                     value="{{ $pizza->name }}">
                 </x-input-label>
