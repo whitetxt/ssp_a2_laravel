@@ -34,7 +34,16 @@ class OrderController extends Controller
         if ($order === null || $order->user_id != Auth::user()->id) {
             return redirect()->route('dashboard');
         }
-        return view('order.show', ['order' => $order, 'pizzas' => $order->pizzas]);
+        $pizzas = [];
+        foreach ($order->pizzas as $orderPizza) {
+            $pizza               = $orderPizza->pizza;
+            $pizza->quantity     = $orderPizza->quantity;
+            $pizza->total_price  = $orderPizza->quantity * $pizza->{$orderPizza->size . '_price'};
+            $pizza->single_price = $pizza->{$orderPizza->size . '_price'};
+            $pizza->size         = $orderPizza->size;
+            $pizzas[]            = $pizza;
+        }
+        return view('order.show', ['order' => $order, 'pizzas' => $pizzas]);
     }
 
     /**
@@ -46,8 +55,12 @@ class OrderController extends Controller
         $data        = $request->validated();
         $orderPizzas = $order->pizzas;
         foreach ($orderPizzas as $orderPizza) {
-            if ($orderPizza->pizza_id == $data["pizza_id"]) {
+            if ($orderPizza->pizza_id == $data["pizza_id"] && $orderPizza->size == $data["size"]) {
                 $orderPizza->quantity += $data["quantity"];
+                if ($orderPizza->quantity <= 0) {
+                    $orderPizza->delete();
+                    return redirect()->route('order.show', ['id' => $order->id]);
+                }
                 $orderPizza->save();
                 return redirect()->route('order.show', ['id' => $order->id]);
             }
@@ -56,6 +69,7 @@ class OrderController extends Controller
             'order_id' => $order->id,
             'pizza_id' => $data["pizza_id"],
             'quantity' => $data["quantity"],
+            'size'     => $data["size"],
         ]);
         return redirect()->route('order.show', ['id' => $order->id]);
     }
