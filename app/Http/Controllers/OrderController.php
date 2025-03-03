@@ -6,6 +6,7 @@ use App\Models\OrderPizza;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\OrderAddRequest;
+use App\Http\Requests\OrderDeliveryRequest;
 
 class OrderController extends Controller
 {
@@ -75,11 +76,18 @@ class OrderController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update delivery field.
      */
-    public function update(Request $request, Order $order)
+    public function delivery(OrderDeliveryRequest $request, Order $order)
     {
-        //
+        $data  = $request->validated();
+        $order = Order::find($data['order_id']);
+        if ($order === null || $order->user_id != Auth::user()->id) {
+            return redirect()->route('order.view', ['id' => Auth::user()->current_order()->id]);
+        }
+        $order->is_delivery = $data['is_delivery'] == 1;
+        $order->save();
+        return redirect()->route('order.show', ['id' => $order->id]);
     }
 
     /**

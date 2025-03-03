@@ -24,6 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/order', [OrderController::class, 'index'])->name('order.view');
     Route::get('/order/{id}', [OrderController::class, 'show'])->name('order.show');
     Route::post('/order/add', [OrderController::class, 'add'])->name('order.add');
+    Route::post('/order/delivery', [OrderController::class, 'delivery'])->name('order.delivery');
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {

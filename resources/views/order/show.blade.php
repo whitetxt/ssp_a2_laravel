@@ -6,13 +6,13 @@
         <fieldset class="fieldset dark:bg-base-300 w-full bg-base-100 border border-base-300 p-4 rounded-box flex-grow">
             <legend class="fieldset-legend text-xl">Your Current Order</legend>
             <div class="join w-full">
-                <form action="" class="join-item grow">
+                <form method="POST" action="{{ route('order.delivery') }}" class="join-item grow">
                     @csrf
                     <input type="hidden" name="order_id" value="{{ $order->id }}" />
                     <input type="hidden" name="is_delivery" value="0" />
                     <button class="w-full btn {{ $order->is_delivery ? '' : 'btn-primary' }}">Collection</button>
                 </form>
-                <form action="" class="join-item grow">
+                <form method="POST" action="{{ route('order.delivery') }}" class="join-item grow">
                     @csrf
                     <input type="hidden" name="order_id" value="{{ $order->id }}" />
                     <input type="hidden" name="is_delivery" value="1" />
