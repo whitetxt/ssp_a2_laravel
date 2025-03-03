@@ -35,7 +35,8 @@ class OrderController extends Controller
         if ($order === null || $order->user_id != Auth::user()->id) {
             return redirect()->route('dashboard');
         }
-        $pizzas = [];
+        $pizzas             = [];
+        $order->total_price = 0;
         foreach ($order->pizzas as $orderPizza) {
             $pizza               = $orderPizza->pizza;
             $pizza->quantity     = $orderPizza->quantity;
@@ -43,6 +44,7 @@ class OrderController extends Controller
             $pizza->single_price = $pizza->{$orderPizza->size . '_price'};
             $pizza->size         = $orderPizza->size;
             $pizzas[]            = $pizza;
+            $order->total_price += $pizza->total_price;
         }
         return view('order.show', ['order' => $order, 'pizzas' => $pizzas]);
     }
@@ -78,12 +80,12 @@ class OrderController extends Controller
     /**
      * Update delivery field.
      */
-    public function delivery(OrderDeliveryRequest $request, Order $order)
+    public function delivery(OrderDeliveryRequest $request)
     {
         $data  = $request->validated();
         $order = Order::find($data['order_id']);
         if ($order === null || $order->user_id != Auth::user()->id) {
-            return redirect()->route('order.view', ['id' => Auth::user()->current_order()->id]);
+            return redirect()->route('dashboard');
         }
         $order->is_delivery = $data['is_delivery'] == 1;
         $order->save();

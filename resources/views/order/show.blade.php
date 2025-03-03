@@ -1,5 +1,5 @@
 <x-app-layout>
-    <div class="flex px-16 flex-col">
+    <div class="flex px-32 flex-col">
         @if($errors->any())
         <h4>{{$errors->first()}}</h4>
         @endif
@@ -69,6 +69,11 @@
                     </div>
                 </div>
                 @endforeach
+                <div class="font-bold text-xl flex flex-row justify-between">
+                    <span>Order Total: </span>
+                    <span>£{{ number_format($order->total_price, 2) }}</span>
+                </div>
+                <button class="btn btn-primary btn-lg font-bold">Place Order</button>
         </fieldset>
     </div>
 </x-app-layout>
