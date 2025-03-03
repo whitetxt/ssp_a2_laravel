@@ -29,6 +29,7 @@ class OrderPizza extends Model
         'order_id',
         'pizza_id',
         'quantity',
+        'size',
     ];
 
     /**
