@@ -14,6 +14,12 @@
                     {{ __('Pizza') }}
                 </x-nav-link>
             </li>
+            <li>
+                <x-nav-link :href="route('order.show', Auth::user()->current_order())"
+                    :active="request()->routeIs('order.*')">
+                    {{ __('Order') }}
+                </x-nav-link>
+            </li>
             @if (Auth::user()->is_admin == 1)
             <li>
                 <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">

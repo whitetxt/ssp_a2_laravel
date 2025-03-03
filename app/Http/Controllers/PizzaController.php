@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Pizza;
 use App\Models\Category;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\PizzaStoreRequest;
 use Illuminate\Support\Facades\Response;
@@ -16,7 +17,11 @@ class PizzaController extends Controller
      */
     public function index()
     {
-        return view('pizza.view', ['pizzas' => Pizza::with('category')->get()]);
+        if (Auth::user()->is_admin) {
+            return view('pizza.viewadmin', ['pizzas' => Pizza::with('category')->get()]);
+        } else {
+            return view('pizza.view', ['pizzas' => Pizza::with('category')->get(), 'categories' => Category::all()]);
+        }
     }
 
     /**

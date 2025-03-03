@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PizzaController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\UnauthController;
@@ -19,6 +20,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/pizza', [PizzaController::class, 'index'])->name('pizza.view');
     Route::get('/pizza/data/{id}', [PizzaController::class, 'fetch'])->name('pizza.fetch');
+
+    Route::get('/order', [OrderController::class, 'index'])->name('order.view');
+    Route::get('/order/{id}', [OrderController::class, 'show'])->name('order.show');
+    Route::post('/order/add', [OrderController::class, 'add'])->name('order.add');
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {
