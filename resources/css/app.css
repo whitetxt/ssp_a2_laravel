@@ -4,8 +4,6 @@
     themes: pizzadark;
 }
 
-
-
 @plugin "daisyui/theme" {
     name: "pizzadark";
     default: true;
@@ -37,6 +35,6 @@
     --size-selector: 0.25rem;
     --size-field: 0.25rem;
     --border: 1px;
-    --depth: 0;
+    --depth: 1;
     --noise: 0;
   }
