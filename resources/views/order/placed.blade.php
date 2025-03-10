@@ -1,8 +1,8 @@
 <x-app-layout>
-    <div class="flex px-32 flex-col">
+    <div class="flex px-32 flex-col pb-4">
         @if($errors->any())
         <div class="card card-sm shadow-sm bg-error text-error-content p-4 mt-4">
-            <h2 class="card-title">There was an issue submitting your order.</h2>
+            <h2 class="card-title">There was an issue.</h2>
             @foreach($errors->all() as $error)
             <p>{{$error}}</p>
             @endforeach
@@ -10,21 +10,14 @@
         @endif
         <fieldset class="fieldset dark:bg-base-300 w-full bg-base-100 border border-base-300 p-4 rounded-box flex-grow">
             <legend class="fieldset-legend text-xl">Order #{{ $order->id }}</legend>
-            <span class="text-xl">Order was placed on {{ date("D, d M o", $order->updated_at->timestamp) }} at
-                {{ date("H:i", $order->updated_at->timestamp) }}</span>
-            <div class="join w-full">
-                <form method="POST" action="{{ route('order.delivery') }}" class="join-item grow">
-                    @csrf
-                    <input type="hidden" name="order_id" value="{{ $order->id }}" />
-                    <input type="hidden" name="is_delivery" value="0" />
-                    <button class="w-full btn {{ $order->is_delivery ? '' : 'btn-primary' }}">Collection</button>
-                </form>
-                <form method="POST" action="{{ route('order.delivery') }}" class="join-item grow">
-                    @csrf
-                    <input type="hidden" name="order_id" value="{{ $order->id }}" />
-                    <input type="hidden" name="is_delivery" value="1" />
-                    <button class="w-full btn {{ $order->is_delivery ? 'btn-primary' : '' }}">Delivery</button>
-                </form>
+            <div class="text-xl">
+                Order was placed on
+                <span class="font-bold">{{ date("D, d M o", $order->updated_at->timestamp) }}</span> at
+                <span class="font-bold">{{ date("H:i", $order->updated_at->timestamp) }}</span>
+            </div>
+            <div class="text-xl">
+                Order is for
+                <span class="font-bold">{{ $order->is_delivery ? 'Delivery' : 'Collection' }}</span>
             </div>
             <div class="flex flex-col gap-4">
                 @foreach ($pizzas as $pizza)
@@ -52,6 +45,11 @@
                     <span>Order Total: </span>
                     <span>£{{ number_format($order->total_price, 2) }}</span>
                 </div>
+                <form action="{{ route('order.reorder') }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="order_id" value="{{ $order->id }}" />
+                    <button class="btn btn-primary w-full">Reorder</button>
+                </form>
         </fieldset>
     </div>
 </x-app-layout>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use App\Models\OrderPizza;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\ReorderRequest;
 use App\Http\Requests\OrderAddRequest;
 use App\Http\Requests\OrderSubmitRequest;
 use App\Http\Requests\OrderDeliveryRequest;
@@ -15,7 +16,17 @@ class OrderController extends Controller
      */
     public function index()
     {
-        //
+        $orders = Order::where('user_id', Auth::user()->id)->where('is_placed', true)->get();
+
+        foreach ($orders as $order) {
+            $order->total_price = 0;
+            foreach ($order->pizzas as $orderPizza) {
+                $pizza = $orderPizza->pizza;
+                $order->total_price += $orderPizza->quantity * $pizza->{$orderPizza->size . '_price'};
+            }
+        }
+
+        return view('order.previous', ['orders' => $orders]);
     }
 
     /**
@@ -80,10 +91,10 @@ class OrderController extends Controller
                 $orderPizza->quantity += $data["quantity"];
                 if ($orderPizza->quantity <= 0) {
                     $orderPizza->delete();
-                    return redirect()->route('order.show', ['id' => $order->id]);
+                    return back()->with('success', 'Pizza added to order.');
                 }
                 $orderPizza->save();
-                return redirect()->route('order.show', ['id' => $order->id]);
+                return back()->with('success', 'Pizza added to order.');
             }
         }
         OrderPizza::create([
@@ -92,7 +103,7 @@ class OrderController extends Controller
             'quantity' => $data["quantity"],
             'size'     => $data["size"],
         ]);
-        return redirect()->route('order.show', ['id' => $order->id]);
+        return back()->with('success', 'Pizza added to order.');
     }
 
     /**
@@ -113,8 +124,25 @@ class OrderController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Order $order)
+    public function reorder(ReorderRequest $request)
     {
-        //
+        $data      = $request->validated();
+        $old_order = Order::find($data['order_id']);
+        if ($old_order === null || $old_order->user_id != Auth::user()->id) {
+            return back()->withErrors('This order is not yours. You cannot reorder it.');
+        }
+        $current_order = Auth::user()->current_order();
+        foreach ($current_order->pizzas as $orderPizza) {
+            $orderPizza->delete();
+        }
+        foreach ($old_order->pizzas as $orderPizza) {
+            OrderPizza::create([
+                'order_id' => $current_order->id,
+                'pizza_id' => $orderPizza->pizza_id,
+                'quantity' => $orderPizza->quantity,
+                'size'     => $orderPizza->size,
+            ]);
+        }
+        return redirect()->route('order.show', ['id' => $current_order->id]);
     }
 }
