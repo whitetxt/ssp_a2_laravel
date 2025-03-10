@@ -1,5 +1,5 @@
 <x-app-layout>
-    <div class="flex px-32 flex-col">
+    <div class="flex px-32 flex-col pb-4">
         @if($errors->any())
         <div class="card card-sm shadow-sm bg-error text-error-content p-4 mt-4">
             <h2 class="card-title">There was an issue submitting your order.</h2>
