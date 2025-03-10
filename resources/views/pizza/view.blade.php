@@ -6,7 +6,17 @@
     </x-slot>
     <div class="flex px-16 flex-col">
         @if($errors->any())
-        <h4>{{$errors->first()}}</h4>
+        <div class="card card-sm shadow-sm bg-error text-error-content p-4 mt-4">
+            <h2 class="card-title">There was an issue adding the pizza.</h2>
+            @foreach($errors->all() as $error)
+            <p>{{$error}}</p>
+            @endforeach
+        </div>
+        @endif
+        @if(session('success'))
+        <div class="card card-sm shadow-sm bg-success text-success-content p-4 mt-4">
+            <h2 class="card-title">{{ session('success') }}</h2>
+        </div>
         @endif
         <fieldset class="fieldset dark:bg-base-300 w-full bg-base-100 border border-base-300 p-4 rounded-box flex-grow">
             <legend class="fieldset-legend text-xl">Filter</legend>
