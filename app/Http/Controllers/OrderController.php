@@ -3,9 +3,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Models\OrderPizza;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\OrderAddRequest;
+use App\Http\Requests\OrderSubmitRequest;
 use App\Http\Requests\OrderDeliveryRequest;
 
 class OrderController extends Controller
@@ -21,9 +21,23 @@ class OrderController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function submit(OrderSubmitRequest $request)
     {
-        //
+        $data    = $request->validated();
+        $orderId = $data["order_id"];
+        $order   = Order::find($orderId);
+        if ($order === null || $order->user_id != Auth::user()->id) {
+            return back()->withErrors('This order is not yours. You cannot submit it.');
+        }
+        if ($order->pizzas->count() == 0) {
+            return back()->withErrors('You must have at least one pizza in your order.');
+        }
+        if ($order->is_placed) {
+            return back()->withErrors('This order has already been placed.');
+        }
+        $order->is_placed = true;
+        $order->save();
+        return redirect()->route('order.show', ['id' => $order->id]);
     }
 
     /**
@@ -46,7 +60,11 @@ class OrderController extends Controller
             $pizzas[]            = $pizza;
             $order->total_price += $pizza->total_price;
         }
-        return view('order.show', ['order' => $order, 'pizzas' => $pizzas]);
+        if ($order->is_placed) {
+            return view('order.placed', ['order' => $order, 'pizzas' => $pizzas]);
+        } else {
+            return view('order.show', ['order' => $order, 'pizzas' => $pizzas]);
+        }
     }
 
     /**

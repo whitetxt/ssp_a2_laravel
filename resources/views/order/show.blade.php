@@ -1,7 +1,12 @@
 <x-app-layout>
     <div class="flex px-32 flex-col">
         @if($errors->any())
-        <h4>{{$errors->first()}}</h4>
+        <div class="card card-sm shadow-sm bg-error text-error-content p-4 mt-4">
+            <h2 class="card-title">There was an issue submitting your order.</h2>
+            @foreach($errors->all() as $error)
+            <p>{{$error}}</p>
+            @endforeach
+        </div>
         @endif
         <fieldset class="fieldset dark:bg-base-300 w-full bg-base-100 border border-base-300 p-4 rounded-box flex-grow">
             <legend class="fieldset-legend text-xl">Your Current Order</legend>
@@ -73,7 +78,11 @@
                     <span>Order Total: </span>
                     <span>£{{ number_format($order->total_price, 2) }}</span>
                 </div>
-                <button class="btn btn-primary btn-lg font-bold">Place Order</button>
+                <form action="{{ route('order.submit') }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="order_id" value="{{ $order->id }}" />
+                    <button class="btn btn-primary btn-lg font-bold w-full">Place Order</button>
+                </form>
         </fieldset>
     </div>
 </x-app-layout>

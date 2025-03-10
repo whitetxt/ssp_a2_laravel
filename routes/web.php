@@ -25,19 +25,21 @@ Route::middleware('auth')->group(function () {
     Route::get('/order/{id}', [OrderController::class, 'show'])->name('order.show');
     Route::post('/order/add', [OrderController::class, 'add'])->name('order.add');
     Route::post('/order/delivery', [OrderController::class, 'delivery'])->name('order.delivery');
+    Route::post('/order/submit', [OrderController::class, 'submit'])->name('order.submit');
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {
-    Route::get('/pizza/create', [PizzaController::class, 'create'])->name('pizza.create');
-    Route::post('/pizza/store', [PizzaController::class, 'store'])->name('pizza.store');
-    Route::get('/pizza/edit/{id?}', [PizzaController::class, 'edit'])->name('pizza.edit');
-    Route::post('/pizza/update', [PizzaController::class, 'update'])->name('pizza.update');
-    Route::get('/pizza/delete', [PizzaController::class, 'delete'])->name('pizza.delete');
-    Route::post('/pizza/delete', [PizzaController::class, 'destroy'])->name('pizza.destroy');
+    Route::get('/admin/pizza', [PizzaController::class, 'adminIndex'])->name('pizza.admin.view');
+    Route::get('/admin/pizza/create', [PizzaController::class, 'create'])->name('pizza.admin.create');
+    Route::post('/admin/pizza/store', [PizzaController::class, 'store'])->name('pizza.admin.store');
+    Route::get('/admin/pizza/edit/{id?}', [PizzaController::class, 'edit'])->name('pizza.admin.edit');
+    Route::post('/admin/pizza/update', [PizzaController::class, 'update'])->name('pizza.admin.update');
+    Route::get('/admin/pizza/delete', [PizzaController::class, 'delete'])->name('pizza.admin.delete');
+    Route::post('/admin/pizza/delete', [PizzaController::class, 'destroy'])->name('pizza.admin.destroy');
 
-    Route::get('/users', [UsersController::class, 'index'])->name('users.index');
-    Route::get('/users/create', [UsersController::class, 'create'])->name('users.create');
-    Route::post('/users/create', [UsersController::class, 'store'])->name('users.store');
+    Route::get('/admin/users', [UsersController::class, 'index'])->name('users.index');
+    Route::get('/admin/users/create', [UsersController::class, 'create'])->name('users.create');
+    Route::post('/admin/users/create', [UsersController::class, 'store'])->name('users.store');
 });
 
 require __DIR__ . '/auth.php';
