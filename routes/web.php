@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PizzaController;
 use App\Http\Controllers\UsersController;
@@ -11,8 +10,7 @@ use App\Http\Controllers\ProfileController;
 Route::get('/', [UnauthController::class, 'index'])->name('index');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/', [AuthController::class, 'dashboard'])->name('dashboard');
-    Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
+    Route::permanentRedirect('/', '/order');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -21,11 +19,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/pizza', [PizzaController::class, 'index'])->name('pizza.view');
     Route::get('/pizza/data/{id}', [PizzaController::class, 'fetch'])->name('pizza.fetch');
 
+    Route::get('/order', [OrderController::class, 'index'])->name('dashboard');
     Route::get('/order', [OrderController::class, 'index'])->name('order.view');
     Route::get('/order/{id}', [OrderController::class, 'show'])->name('order.show');
     Route::post('/order/add', [OrderController::class, 'add'])->name('order.add');
     Route::post('/order/delivery', [OrderController::class, 'delivery'])->name('order.delivery');
     Route::post('/order/submit', [OrderController::class, 'submit'])->name('order.submit');
+    Route::post('/order/reorder', [OrderController::class, 'reorder'])->name('order.reorder');
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {
