@@ -10,7 +10,8 @@
                 </x-nav-link>
             </li>
             <li>
-                <x-nav-link :href="route('pizza.view')" :active="request()->routeIs('pizza.*')">
+                <x-nav-link :href="route('pizza.view')"
+                    :active="request()->routeIs('pizza.*') && !str_contains(Route::getCurrentRoute()->getName(), 'admin')">
                     {{ __('Pizza') }}
                 </x-nav-link>
             </li>
@@ -21,6 +22,12 @@
                 </x-nav-link>
             </li>
             @if (Auth::user()->is_admin == 1)
+            <div class="divider divider-horizontal"></div>
+            <li>
+                <x-nav-link :href="route('pizza.admin.view')" :active="request()->routeIs('pizza.admin.*')">
+                    {{ __('Pizza Admin') }}
+                </x-nav-link>
+            </li>
             <li>
                 <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
                     {{ __('Users') }}
