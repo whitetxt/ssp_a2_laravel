@@ -4,25 +4,25 @@
 
         <!-- Name -->
         <div>
-            <x-input-label for="name" label="Name" />
+            <x-input-label label="Name" name="name" />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
         <!-- Email Address -->
         <div class="mt-4">
-            <x-input-label for="email" label="Email" />
+            <x-input-label label="Email" name="email" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
         <!-- Password -->
         <div class="mt-4">
-            <x-input-label for="password" label="Password" />
+            <x-input-label label="Password" type="password" name="password" />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
         <!-- Confirm Password -->
         <div class="mt-4">
-            <x-input-label for="password_confirmation" label="Confirm Password" />
+            <x-input-label label="Confirm Password" type="password" name="password_confirmation" />
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
