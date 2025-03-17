@@ -1,11 +1,13 @@
 <?php
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class UnauthorizedTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_unauth_redirect_to_login(): void
     {
         $response = $this->get('/');
