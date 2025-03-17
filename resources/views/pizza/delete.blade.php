@@ -61,12 +61,12 @@
                                 </div>
                             </div>
                         </td>
-                        <td id="name"><?=$pizza->name?></td>
-                        <td id="description"><?=$pizza->description?></td>
-                        <td id="small_p">£<?=$pizza->small_price?></td>
-                        <td id="medium_p">£<?=$pizza->medium_price?></td>
-                        <td id="large_p">£<?=$pizza->large_price?></td>
-                        <td id="category"><?=$pizza->category->name?></td>
+                        <td id="name"></td>
+                        <td id="description"></td>
+                        <td id="small_p">£X.XX</td>
+                        <td id="medium_p">£X.XX</td>
+                        <td id="large_p">£X.XX</td>
+                        <td id="category"></td>
                     </tr>
                 </table>
                 <input type="text" name="name" id="form_name" hidden>
