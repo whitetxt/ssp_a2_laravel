@@ -117,9 +117,16 @@ class PizzaController extends Controller
         return redirect()->route('pizza.view');
     }
 
-    public function delete()
+    /**
+     * @param string $id
+     */
+    public function delete(string $id = null)
     {
-        return view('pizza.delete', ['pizzas' => Pizza::with('category')->get()]);
+        if ($id == null) {
+            return view('pizza.delete', ['pizzas' => Pizza::with('category')->get()]);
+        } else {
+            return view('pizza.delete', ['pizzas' => Pizza::with('category')->get(), 'id' => $id]);
+        }
     }
 
     /**

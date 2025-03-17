@@ -25,5 +25,17 @@
         }
     }
     document.getElementById('Edit').addEventListener('click', editPizza);
+
+    function deletePizza(e) {
+        e.preventDefault();
+        const selected = document.querySelector('input[name="selected"]:checked');
+        if (selected) {
+            const name = selected.getAttribute('data-id');
+            window.location.href = `/admin/pizza/delete/${name}`;
+        } else {
+            window.location.href = `/admin/pizza/delete`;
+        }
+    }
+    document.getElementById('Delete').addEventListener('click', deletePizza);
     </script>
 </x-submenu>

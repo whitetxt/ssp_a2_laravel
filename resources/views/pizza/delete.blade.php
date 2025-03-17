@@ -26,10 +26,18 @@
                 @endif
                 <div>
                     <x-input-select-label label="Select a pizza" id="pizzaSelect" name="original_name">
-                        <option selected disabled value="none">Choose one</option>
+                        <?php $found = false; ?>
                         @foreach ($pizzas as $pizza)
+                        @if (isset($id) && $id == $pizza->id)
+                        <option selected="selected" value="<?=$pizza->id?>"><?=$pizza->name?></option>
+                        <?php $found = true; ?>
+                        @else
                         <option value="<?=$pizza->id?>"><?=$pizza->name?></option>
+                        @endif
                         @endforeach
+                        @if (!$found)
+                        <option selected disabled hidden value="none">Choose one</option>
+                        @endif
                     </x-input-select-label>
                     <span class="ml-2 loading loading-spinner hidden" id="loadingInfo"></span>
                 </div>
@@ -45,7 +53,7 @@
                             <th>Category</th>
                         </tr>
                     </thead>
-                    <tr>
+                    <tr id="pizzaInfo">
                         <td>
                             <div class="avatar">
                                 <div class="h-12 w-12 rounded">
@@ -62,7 +70,30 @@
                     </tr>
                 </table>
                 <input type="text" name="name" id="form_name" hidden>
-                <button class="btn btn-warning mt-4">Delete Pizza</button>
+                <button class="btn btn-warning mt-4" type="button" onclick="showWarning()">Delete Pizza</button>
+                <div id="warningHero"
+                    class="absolute z-10 top-0 left-0 hero bg-base-300 shadow-xl h-[50vh] w-[50vw] my-[25vh] mx-[25vw] hidden">
+                    <div class="hero-content text-center">
+                        <div class="p-16">
+                            <h1 class="text-5xl font-bold">Are you sure you want to delete this pizza?</h1>
+                            <table id="warningTable" class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Name</th>
+                                        <th>Description</th>
+                                        <th>Small Price</th>
+                                        <th>Medium Price</th>
+                                        <th>Large Price</th>
+                                        <th>Category</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                            <button class="btn btn-primary" type="button" onclick="hideWarning()">Cancel</button>
+                            <button class="btn btn-warning">Delete</button>
+                        </div>
+                    </div>
+                </div>
             </fieldset>
         </form>
     </div>
@@ -84,8 +115,18 @@
     medium_p.innerText = null;
     large_p.innerText = null;
     category.innerText = null;
+    @if(!$found)
     pizzaSelect.value = "none";
-    pizzaSelect.addEventListener("change", (e) => {
+    @else
+    pizzaSelect.value = "{{$id}}";
+    updatePizzaInfo({
+        // Use the select as the target, since this isn't a real event.
+        'target': pizzaSelect
+    });
+    @endif
+    pizzaSelect.addEventListener("change", updatePizzaInfo);
+
+    function updatePizzaInfo(e) {
         document.querySelector('#loadingInfo').classList.remove('hidden');
         if (e.target.value === "none") {
             return;
@@ -103,6 +144,24 @@
                 category.innerText = data.category.name;
                 document.querySelector('#loadingInfo').classList.add('hidden');
             });
-    });
+    }
+
+    const warningDiv = document.getElementById('warningHero');
+    const warningTable = document.getElementById('warningTable');
+
+    function showWarning() {
+        const pizzaInfo = document.getElementById('pizzaInfo');
+        const newInfo = pizzaInfo.cloneNode(true);
+        warningTable.childNodes.forEach((child) => {
+            if (child.nodeName.toLowerCase() == 'thead') return;
+            warningTable.removeChild(child);
+        });
+        warningTable.appendChild(newInfo);
+        warningDiv.classList.remove('hidden');
+    }
+
+    function hideWarning() {
+        warningDiv.classList.add('hidden');
+    }
     </script>
 </x-app-layout>
