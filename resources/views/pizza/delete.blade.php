@@ -7,7 +7,8 @@
     <div class="flex gap-8 px-16 py-12">
         @include('pizza.partials.menu')
 
-        <form action="<?=route('pizza.destroy')?>" method="POST" enctype="multipart/form-data" class="flex-grow w-full">
+        <form action="<?=route('pizza.admin.destroy')?>" method="POST" enctype="multipart/form-data"
+            class="flex-grow w-full">
             @csrf
             <fieldset class="fieldset dark:bg-base-300 bg-base-100 border border-base-300 p-4 rounded-box w-full">
                 <legend class="fieldset-legend text-xl">Delete a Pizza</legend>
