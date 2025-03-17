@@ -37,7 +37,7 @@ class OrderPizza extends Model
      */
     public function order(): HasOne
     {
-        return $this->hasOne(Order::class);
+        return $this->hasOne(Order::class)->withTrashed();
     }
 
     /**
@@ -45,6 +45,6 @@ class OrderPizza extends Model
      */
     public function pizza(): BelongsTo
     {
-        return $this->belongsTo(Pizza::class);
+        return $this->belongsTo(Pizza::class)->withTrashed();
     }
 }
