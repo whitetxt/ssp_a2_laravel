@@ -91,7 +91,7 @@ class OrderController extends Controller
                 $orderPizza->quantity += $data["quantity"];
                 if ($orderPizza->quantity <= 0) {
                     $orderPizza->delete();
-                    return back()->with('success', 'Pizza added to order.');
+                    return back()->with('success', 'Pizza removed from order.');
                 }
                 $orderPizza->save();
                 return back()->with('success', 'Pizza added to order.');
@@ -131,6 +131,8 @@ class OrderController extends Controller
         if ($old_order === null || $old_order->user_id != Auth::user()->id) {
             return back()->withErrors('This order is not yours. You cannot reorder it.');
         }
+        // Ignore this error, it doesn't know that I made this method.
+        // src: app/Models/User.php
         $current_order = Auth::user()->current_order();
         foreach ($current_order->pizzas as $orderPizza) {
             $orderPizza->delete();
