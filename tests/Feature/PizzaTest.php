@@ -42,4 +42,119 @@ class PizzaTest extends TestCase
         $response->assertSee('£' . $pizza->large_price);
         $response->assertSee($pizza->image_url);
     }
+
+    public function test_pizza_create_page_correct_view(): void
+    {
+        $user = User::factory()->create([
+            'is_admin' => true,
+        ]);
+        $response = $this->actingAs($user)->get('/admin/pizza/create');
+
+        $response->assertStatus(200);
+        $response->assertViewIs('pizza.create');
+    }
+
+    public function test_pizza_edit_page_none_selected_correct_view(): void
+    {
+        $user = User::factory()->create([
+            'is_admin' => true,
+        ]);
+        $response = $this->actingAs($user)->get('/admin/pizza/edit');
+
+        $response->assertStatus(200);
+        $response->assertViewIs('pizza.editnone');
+    }
+
+    public function test_pizza_edit_page_selected_correct_view(): void
+    {
+        $user = User::factory()->create([
+            'is_admin' => true,
+        ]);
+        $this->seed(CategorySeeder::class);
+        Pizza::factory()->create([
+            // Create pizza with ID that we know.
+            'id'           => 1,
+            'name'         => 'Hawaiian',
+            'description'  => 'A classic pizza with ham and pineapple',
+            'small_price'  => 10.99,
+            'medium_price' => 12.99,
+            'large_price'  => 15.99,
+            'category_id'  => 1,
+            'image_url'    => 'hawaiian.jpg',
+        ]);
+        $response = $this->actingAs($user)->get('/admin/pizza/edit/1');
+
+        $response->assertStatus(200);
+        $response->assertViewIs('pizza.edit');
+    }
+
+    public function test_pizza_edit_page_selected_nonexistant_correct_view(): void
+    {
+        $user = User::factory()->create([
+            'is_admin' => true,
+        ]);
+        $response = $this->actingAs($user)->get('/admin/pizza/edit/1');
+
+        $response->assertStatus(200);
+        $response->assertViewIs('pizza.editnone');
+    }
+
+    public function test_pizza_delete_page_correct_view(): void
+    {
+        $user = User::factory()->create([
+            'is_admin' => true,
+        ]);
+        $response = $this->actingAs($user)->get('/admin/pizza/delete');
+
+        $response->assertStatus(200);
+        $response->assertViewIs('pizza.delete');
+    }
+
+    public function test_pizza_delete_page_selected_correct_view(): void
+    {
+        $user = User::factory()->create([
+            'is_admin' => true,
+        ]);
+        $this->seed(CategorySeeder::class);
+        Pizza::factory()->create([
+            // Create pizza with ID that we know.
+            'id'           => 1,
+            'name'         => 'Hawaiian',
+            'description'  => 'A classic pizza with ham and pineapple',
+            'small_price'  => 10.99,
+            'medium_price' => 12.99,
+            'large_price'  => 15.99,
+            'category_id'  => 1,
+            'image_url'    => 'hawaiian.jpg',
+        ]);
+        $response = $this->actingAs($user)->get('/admin/pizza/delete/1');
+
+        $response->assertStatus(200);
+        $response->assertViewIs('pizza.delete');
+        $response->assertSee('Hawaiian');
+    }
+
+    public function test_pizza_delete_page_with_pizza_correct_view(): void
+    {
+        $user = User::factory()->create([
+            'is_admin' => true,
+        ]);
+        $this->seed(CategorySeeder::class);
+        Pizza::factory()->create([
+            // Create pizza with ID that we know.
+            'id'           => 1,
+            'name'         => 'Hawaiian',
+            'description'  => 'A classic pizza with ham and pineapple',
+            'small_price'  => 10.99,
+            'medium_price' => 12.99,
+            'large_price'  => 15.99,
+            'category_id'  => 1,
+            'image_url'    => 'hawaiian.jpg',
+        ]);
+        $response = $this->actingAs($user)->get('/admin/pizza/delete');
+
+        $response->assertStatus(200);
+        $response->assertViewIs('pizza.delete');
+        $response->assertSee('Hawaiian');
+    }
 }
