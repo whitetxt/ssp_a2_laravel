@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Pizza;
@@ -147,7 +148,8 @@ class PizzaController extends Controller
      */
     public function fetch(string $id)
     {
-        return Response::json(Pizza::with('category')
+        return Response::json(
+            Pizza::with('category')
                 ->get()
                 ->where('id', '=', $id)
                 ->first()
